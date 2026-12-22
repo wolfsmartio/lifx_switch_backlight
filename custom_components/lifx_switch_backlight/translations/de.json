@@ -1,0 +1,129 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "LIFX Switch Backlight",
+                "description": "In deinem Netzwerk wurden LIFX-Schalter gefunden.",
+                "menu_options": {
+                    "pick": "Erkannten Schalter auswählen",
+                    "manual": "IP-Adresse eingeben"
+                }
+            },
+            "pick": {
+                "title": "LIFX-Schalter auswählen",
+                "data": {
+                    "device": "Schalter"
+                }
+            },
+            "manual": {
+                "title": "LIFX-Schalter hinzufügen",
+                "description": "Es wurde kein neuer Schalter automatisch erkannt. Gib seine IP-Adresse ein.",
+                "data": {
+                    "host": "IP-Adresse"
+                },
+                "data_description": {
+                    "host": "Weise dem Schalter im Router eine feste IP-Adresse zu, damit er immer unter derselben Adresse erreichbar ist."
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Unter dieser Adresse hat kein LIFX-Gerät geantwortet.",
+            "not_a_switch": "Dieses LIFX-Gerät ist kein Schalter. Es hat keine Einstellungen für die Hintergrundbeleuchtung."
+        },
+        "abort": {
+            "already_configured": "Dieser Schalter ist bereits eingerichtet."
+        }
+    },
+    "entity": {
+        "light": {
+            "backlight_on": {
+                "name": "Hintergrundbeleuchtung im eingeschalteten Zustand"
+            },
+            "backlight_off": {
+                "name": "Hintergrundbeleuchtung im ausgeschalteten Zustand"
+            }
+        },
+        "number": {
+            "haptic_duration": {
+                "name": "Haptisches Feedback"
+            }
+        },
+        "switch": {
+            "keep_applied": {
+                "name": "Einstellungen beibehalten"
+            }
+        }
+    },
+    "exceptions": {
+        "communication_error": {
+            "message": "Der LIFX-Schalter unter {host} ist nicht erreichbar."
+        },
+        "device_not_found": {
+            "message": "Das Gerät {device_id} ist kein geladener LIFX-Schalter."
+        }
+    },
+    "services": {
+        "set_backlight": {
+            "name": "Hintergrundbeleuchtung einstellen",
+            "description": "Legt die Farben der Hintergrundbeleuchtung und das haptische Feedback für einen oder mehrere LIFX-Schalter fest. Nicht angegebene Werte bleiben unverändert.",
+            "fields": {
+                "device_id": {
+                    "name": "Schalter",
+                    "description": "Zu aktualisierende LIFX-Schalter."
+                },
+                "haptic_duration_ms": {
+                    "name": "Haptisches Feedback",
+                    "description": "Legt fest, wie lange eine Taste beim Drücken vibriert. 0 deaktiviert die Vibration."
+                },
+                "on_rgb_color": {
+                    "name": "Farbe bei Ein: Farbauswahl",
+                    "description": "Legt die Farbe der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher fest. Die Helligkeit wird separat eingestellt."
+                },
+                "on_color_temp_kelvin": {
+                    "name": "Farbe bei Ein: Weißton",
+                    "description": "Legt den Weißton der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher von warm bis kalt fest."
+                },
+                "on_hue": {
+                    "name": "Farbe bei Ein: Farbton",
+                    "description": "Farbton der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher."
+                },
+                "on_saturation": {
+                    "name": "Farbe bei Ein: Sättigung",
+                    "description": "Sättigung der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher. 0 ergibt Weiß mit der eingestellten Farbtemperatur."
+                },
+                "on_brightness": {
+                    "name": "Farbe bei Ein: Helligkeit",
+                    "description": "Helligkeit der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher."
+                },
+                "on_kelvin": {
+                    "name": "Farbe bei Ein: Farbtemperatur",
+                    "description": "Farbtemperatur der Hintergrundbeleuchtung bei eingeschaltetem Verbraucher."
+                },
+                "off_rgb_color": {
+                    "name": "Farbe bei Aus: Farbauswahl",
+                    "description": "Legt die Farbe der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher fest. Die Helligkeit wird separat eingestellt."
+                },
+                "off_color_temp_kelvin": {
+                    "name": "Farbe bei Aus: Weißton",
+                    "description": "Legt den Weißton der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher von warm bis kalt fest."
+                },
+                "off_hue": {
+                    "name": "Farbe bei Aus: Farbton",
+                    "description": "Farbton der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher."
+                },
+                "off_saturation": {
+                    "name": "Farbe bei Aus: Sättigung",
+                    "description": "Sättigung der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher. 0 ergibt Weiß mit der eingestellten Farbtemperatur."
+                },
+                "off_brightness": {
+                    "name": "Farbe bei Aus: Helligkeit",
+                    "description": "Helligkeit der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher."
+                },
+                "off_kelvin": {
+                    "name": "Farbe bei Aus: Farbtemperatur",
+                    "description": "Farbtemperatur der Hintergrundbeleuchtung bei ausgeschaltetem Verbraucher."
+                }
+            }
+        }
+    }
+}
